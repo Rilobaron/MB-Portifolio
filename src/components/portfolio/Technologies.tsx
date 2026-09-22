@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { technologies } from "@/data/technologies";
 import { SectionHeader } from "./SectionHeader";
 import { Code2, BriefcaseBusiness, BookOpen, Languages } from "lucide-react";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const iconMap: Record<string, typeof Code2> = {
   practical: Code2,
@@ -11,20 +11,21 @@ const iconMap: Record<string, typeof Code2> = {
 };
 
 export function Technologies() {
-  const [active, setActive] = useState(technologies[0].id);
-  const current = technologies.find((c) => c.id === active) ?? technologies[0];
+  const { content: t } = useI18n();
+  const [active, setActive] = useState("practical");
+  const current = t.technologies.find((c) => c.id === active) ?? t.technologies[0];
 
   return (
     <section id="tecnologias" className="py-20 md:py-28 bg-white">
       <div className="container-p">
         <SectionHeader
-          eyebrow="Stack"
-          title="Tecnologias e habilidades"
-          description="Ferramentas e linguagens que fazem parte da minha experiência e dos meus estudos."
+          eyebrow={t.technologiesHeader.eyebrow}
+          title={t.technologiesHeader.title}
+          description={t.technologiesHeader.description}
         />
 
         <div className="mt-10 flex flex-wrap gap-2">
-          {technologies.map((cat) => {
+          {t.technologies.map((cat) => {
             const Icon = iconMap[cat.id] ?? Code2;
             const isActive = cat.id === active;
             return (

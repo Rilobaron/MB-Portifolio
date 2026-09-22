@@ -2,10 +2,12 @@ import { useState, useRef } from "react";
 import { Mail, Phone, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { site } from "@/data/site";
+import { useI18n } from "@/i18n/I18nProvider";
 
 type Status = "idle" | "sending" | "success" | "error";
 
 export function Contact() {
+  const { content: t, whatsappHref } = useI18n();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const lastSentRef = useRef(0);
@@ -16,10 +18,10 @@ export function Contact() {
     const email = String(data.get("email") || "").trim();
     const subject = String(data.get("subject") || "").trim();
     const message = String(data.get("message") || "").trim();
-    if (name.length < 2) errs.name = "Informe seu nome completo.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.email = "E-mail inválido.";
-    if (subject.length < 3) errs.subject = "Descreva brevemente o assunto.";
-    if (message.length < 10) errs.message = "Escreva uma mensagem com pelo menos 10 caracteres.";
+    if (name.length < 2) errs.name = t.contact.validation.name;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.email = t.contact.validation.email;
+    if (subject.length < 3) errs.subject = t.contact.validation.subject;
+    if (message.length < 10) errs.message = t.contact.validation.message;
     return errs;
   };
 
@@ -51,14 +53,14 @@ export function Contact() {
       const message = String(data.get("message"));
 
       const whatsappMessage = [
-        "Olá, Murilo! Encontrei seu contato pelo portfólio.",
+        t.contact.whatsappIntro,
         "",
-        `*Nome:* ${name}`,
-        `*E-mail:* ${email}`,
-        phone ? `*Telefone:* ${phone}` : "",
-        `*Assunto:* ${subject}`,
+        `*${t.contact.whatsappFields.name}:* ${name}`,
+        `*${t.contact.whatsappFields.email}:* ${email}`,
+        phone ? `*${t.contact.whatsappFields.phone}:* ${phone}` : "",
+        `*${t.contact.whatsappFields.subject}:* ${subject}`,
         "",
-        "*Mensagem:*",
+        `*${t.contact.whatsappFields.message}:*`,
         message,
       ]
         .filter(Boolean)
@@ -81,9 +83,9 @@ export function Contact() {
     <section id="contato" className="bg-secondary/60 py-16 md:py-28">
       <div className="container-p">
         <SectionHeader
-          eyebrow="Contato"
-          title="Vamos conversar?"
-          description="Estou aberto a novas oportunidades, projetos, colaborações e conversas sobre tecnologia. Envie uma mensagem e entrarei em contato."
+          eyebrow={t.contact.eyebrow}
+          title={t.contact.title}
+          description={t.contact.description}
           align="center"
         />
 
@@ -95,9 +97,9 @@ export function Contact() {
               style={{ background: "radial-gradient(circle, #CCAA4B 0%, transparent 70%)" }}
             />
             <div className="relative">
-              <h3 className="font-display text-2xl font-bold">Fale diretamente</h3>
+              <h3 className="font-display text-2xl font-bold">{t.contact.direct}</h3>
               <p className="mt-2 text-white/70 text-sm leading-relaxed">
-                Prefere um canal direto? Escolha o que for melhor para você.
+                {t.contact.directDescription}
               </p>
 
               <div className="mt-8 space-y-4">
@@ -116,7 +118,7 @@ export function Contact() {
                   </span>
                 </a>
                 <a
-                  href={site.whatsapp.href}
+                  href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 hover:border-gold/60 hover:bg-white/[0.06] transition"
@@ -152,22 +154,28 @@ export function Contact() {
             />
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Nome completo" name="name" error={errors.name} required />
-              <Field label="E-mail" name="email" type="email" error={errors.email} required />
-              <Field label="Telefone (opcional)" name="phone" type="tel" />
-              <Field label="Assunto" name="subject" error={errors.subject} required />
+              <Field label={t.contact.name} name="name" error={errors.name} required />
+              <Field
+                label={t.contact.email}
+                name="email"
+                type="email"
+                error={errors.email}
+                required
+              />
+              <Field label={t.contact.phone} name="phone" type="tel" />
+              <Field label={t.contact.subject} name="subject" error={errors.subject} required />
             </div>
 
             <div className="mt-4">
               <label htmlFor="message" className="block text-sm font-medium text-graphite">
-                Mensagem <span className="text-gold">*</span>
+                {t.contact.message} <span className="text-gold">*</span>
               </label>
               <textarea
                 id="message"
                 name="message"
                 rows={5}
                 className="mt-1.5 w-full rounded-xl border border-border bg-white px-4 py-3 text-sm text-graphite placeholder:text-ash/70 outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition"
-                placeholder="Sobre o que você gostaria de conversar?"
+                placeholder={t.contact.messagePlaceholder}
               />
               {errors.message && (
                 <p className="mt-1.5 text-xs text-destructive">{errors.message}</p>
@@ -182,11 +190,11 @@ export function Contact() {
               >
                 {status === "sending" ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" /> Abrindo...
+                    <Loader2 className="h-4 w-4 animate-spin" /> {t.contact.opening}
                   </>
                 ) : (
                   <>
-                    <Send className="h-4 w-4 text-gold" /> Continuar no WhatsApp
+                    <Send className="h-4 w-4 text-gold" /> {t.contact.submit}
                   </>
                 )}
               </button>
@@ -194,13 +202,13 @@ export function Contact() {
               {status === "success" && (
                 <p className="inline-flex items-center gap-2 text-sm text-graphite">
                   <CheckCircle2 className="h-4 w-4 text-gold" />
-                  WhatsApp aberto. Revise a mensagem e toque em enviar.
+                  {t.contact.success}
                 </p>
               )}
               {status === "error" && (
                 <p className="inline-flex items-center gap-2 text-sm text-destructive">
                   <AlertCircle className="h-4 w-4" />
-                  Não foi possível enviar agora. Tente novamente em instantes.
+                  {t.contact.error}
                 </p>
               )}
             </div>

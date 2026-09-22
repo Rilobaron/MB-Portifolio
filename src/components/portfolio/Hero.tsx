@@ -1,9 +1,9 @@
 import { ArrowRight, Download, MessageCircle } from "lucide-react";
 import { site } from "@/data/site";
-
-const badges = ["Full Stack", "APIs REST", "Webhooks", "Integrações", "Automação"];
+import { useI18n } from "@/i18n/I18nProvider";
 
 export function Hero() {
+  const { content: t } = useI18n();
   return (
     <section
       id="inicio"
@@ -28,20 +28,17 @@ export function Hero() {
         <div className="animate-fade-up">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/80 mb-6">
             <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-            Disponível para novos projetos
+            {t.hero.available}
           </div>
 
           <h1 className="break-words font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">
             Murilo Baron <span className="text-gold">Pereira</span>
           </h1>
           <p className="mt-5 text-lg md:text-xl text-white/85">
-            {site.role} <span className="text-gold">|</span> Desenvolvimento web, integrações e
-            automação
+            {t.hero.role} <span className="text-gold">|</span> {t.hero.specialty}
           </p>
           <p className="mt-5 max-w-xl text-base md:text-[17px] leading-relaxed text-white/70">
-            Busco oportunidades como Desenvolvedor Júnior, aplicando minha experiência com
-            desenvolvimento web, integrações, APIs e automação na criação de soluções que resolvam
-            problemas reais.
+            {t.hero.intro}
           </p>
 
           <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
@@ -49,7 +46,7 @@ export function Hero() {
               href="#projetos"
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-black shadow-[0_10px_30px_-12px_rgba(204,170,75,0.7)] transition hover:brightness-105"
             >
-              Conhecer meus projetos
+              {t.hero.projects}
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
@@ -57,7 +54,7 @@ export function Hero() {
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10"
             >
               <MessageCircle className="h-4 w-4 text-gold" />
-              Entrar em contato
+              {t.hero.contact}
             </a>
             <a
               href={site.resumeUrl}
@@ -65,12 +62,12 @@ export function Hero() {
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10"
             >
               <Download className="h-4 w-4 text-gold" />
-              Baixar currículo
+              {t.hero.resume}
             </a>
           </div>
 
           <div className="mt-10 flex flex-wrap gap-2">
-            {badges.map((b) => (
+            {t.hero.badges.map((b) => (
               <span
                 key={b}
                 className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-xs text-white/80"
@@ -87,7 +84,7 @@ export function Hero() {
             <div className="absolute inset-8 rounded-3xl border border-white/10 bg-white/[0.03] overflow-hidden shadow-2xl">
               <img
                 src={site.photoUrl}
-                alt="Murilo Baron Pereira"
+                alt={t.hero.imageAlt}
                 className="h-full w-full object-cover object-[center_24%]"
                 width={720}
                 height={960}

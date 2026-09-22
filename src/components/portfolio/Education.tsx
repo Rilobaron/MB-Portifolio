@@ -1,25 +1,25 @@
 import { GraduationCap, Award, Clock } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
-import { education } from "@/data/education";
-import { courses, courseCategories } from "@/data/courses";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export function Education() {
+  const { content: t } = useI18n();
   return (
     <section id="formacao" className="py-20 md:py-28 bg-white">
       <div className="container-p">
-        {education.length > 0 && (
+        {t.education.length > 0 && (
           <>
             <SectionHeader
-              eyebrow="Trajetória"
-              title="Formação acadêmica"
-              description="Base acadêmica que fundamenta a prática diária e a evolução técnica."
+              eyebrow={t.educationHeader.journey}
+              title={t.educationHeader.academic}
+              description={t.educationHeader.academicDescription}
             />
 
             <div className="mt-10 relative">
               {/* Timeline line */}
               <div className="absolute left-4 top-0 bottom-0 w-px bg-border md:left-1/2" />
               <div className="space-y-6">
-                {education.map((e, i) => (
+                {t.education.map((e, i) => (
                   <div key={i} className="relative pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-10">
                     <div
                       className={`${i % 2 === 0 ? "md:pr-8 md:text-right" : "md:col-start-2 md:pl-8"}`}
@@ -53,16 +53,16 @@ export function Education() {
         )}
 
         {/* Courses */}
-        <div className={education.length > 0 ? "mt-24" : ""}>
+        <div className={t.education.length > 0 ? "mt-24" : ""}>
           <SectionHeader
-            eyebrow="Aprendizado contínuo"
-            title="Cursos e certificações"
-            description="Estudos que ampliam a minha atuação em backend, integrações e ferramentas."
+            eyebrow={t.educationHeader.learning}
+            title={t.educationHeader.courses}
+            description={t.educationHeader.coursesDescription}
           />
 
           <div className="mt-10 space-y-10">
-            {courseCategories.map((cat) => {
-              const list = courses.filter((c) => c.category === cat);
+            {t.courseCategories.map((cat) => {
+              const list = t.courses.filter((c) => c.category === cat);
               if (list.length === 0) return null;
               return (
                 <div key={cat}>
@@ -105,7 +105,7 @@ export function Education() {
                             rel="noopener noreferrer"
                             className="mt-4 inline-flex text-sm font-medium text-graphite hover:text-black underline-offset-4 hover:underline"
                           >
-                            Ver certificado →
+                            {t.educationHeader.certificate} →
                           </a>
                         )}
                       </article>

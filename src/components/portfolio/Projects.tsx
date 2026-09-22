@@ -8,32 +8,37 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { projects, projectFilters, type Project, type ProjectCategory } from "@/data/projects";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { SectionHeader } from "./SectionHeader";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export function Projects() {
-  const [filter, setFilter] = useState<"Todos" | ProjectCategory>("Todos");
+  const { content: t } = useI18n();
+  const [filter, setFilter] = useState("Todos");
   const [showAllMobile, setShowAllMobile] = useState(false);
-  const [galleryProject, setGalleryProject] = useState<Project | null>(null);
+  const [galleryProjectId, setGalleryProjectId] = useState<string | null>(null);
   const [activeImage, setActiveImage] = useState(0);
 
   const filtered = useMemo(
-    () => (filter === "Todos" ? projects : projects.filter((p) => p.categories.includes(filter))),
-    [filter],
+    () =>
+      filter === "Todos"
+        ? t.projects
+        : t.projects.filter((p) => p.categories.includes(filter as never)),
+    [filter, t.projects],
   );
+  const galleryProject = t.projects.find((project) => project.id === galleryProjectId) ?? null;
 
   return (
     <section id="projetos" className="overflow-hidden bg-secondary/60 py-16 md:py-28">
       <div className="container-p">
         <SectionHeader
-          eyebrow="Projetos"
-          title="Projetos em destaque"
-          description="Uma seleção de projetos que representam meu foco em backend, integrações e produtos completos."
+          eyebrow={t.projectsHeader.eyebrow}
+          title={t.projectsHeader.title}
+          description={t.projectsHeader.description}
         />
 
         <div className="-mx-4 mt-7 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
-          {projectFilters.map((f) => (
+          {t.projectFilters.map((f, index) => (
             <button
               key={f}
               onClick={() => setFilter(f)}
@@ -43,7 +48,7 @@ export function Projects() {
                   : "bg-white text-graphite border-border hover:border-gold/70"
               }`}
             >
-              {f}
+              {t.projectFilterLabels[index]}
             </button>
           ))}
         </div>
@@ -89,7 +94,7 @@ export function Projects() {
 
                 <div className="mt-4">
                   <p className="text-xs font-semibold uppercase tracking-widest text-gold">
-                    Funcionalidades
+                    {t.projectsHeader.features}
                   </p>
                   <ul className="mt-2 grid grid-cols-1 gap-x-4 gap-y-1.5 text-sm text-graphite/85 sm:grid-cols-2">
                     {p.features.slice(0, 6).map((f) => (
@@ -117,7 +122,7 @@ export function Projects() {
                 {p.confidential ? (
                   <p className="mt-6 flex items-center gap-2 border-t border-border pt-4 text-sm text-ash">
                     <LockKeyhole className="h-4 w-4 text-gold" />
-                    Materiais preservados por confidencialidade.
+                    {t.projectsHeader.confidential}
                   </p>
                 ) : (
                   <div className="mt-5 grid grid-cols-1 gap-2 border-t border-border pt-4 min-[390px]:flex min-[390px]:flex-wrap sm:mt-6">
@@ -125,25 +130,31 @@ export function Projects() {
                       <button
                         type="button"
                         onClick={() => {
-                          setGalleryProject(p);
+                          setGalleryProjectId(p.id);
                           setActiveImage(0);
                         }}
                         className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-graphite px-4 py-2 text-sm font-medium text-white transition hover:bg-black"
                       >
                         <Images className="h-4 w-4 text-gold" />
-                        Ver fotos ({p.images.length})
+                        {t.projectsHeader.photos} ({p.images.length})
                       </button>
                     ) : null}
                     {p.liveUrl ? (
                       <ProjectLink
                         href={p.liveUrl}
                         icon={ExternalLink}
-                        label="Ver projeto"
+                        label={t.projectsHeader.live}
+                        soon={t.projectsHeader.soon}
                         primary
                       />
                     ) : null}
                     {p.repoUrl ? (
-                      <ProjectLink href={p.repoUrl} icon={Github} label="Ver código" />
+                      <ProjectLink
+                        href={p.repoUrl}
+                        icon={Github}
+                        label={t.projectsHeader.code}
+                        soon={t.projectsHeader.soon}
+                      />
                     ) : null}
                   </div>
                 )}
@@ -158,7 +169,7 @@ export function Projects() {
             onClick={() => setShowAllMobile((current) => !current)}
             className="mt-6 flex min-h-11 w-full items-center justify-center rounded-full border border-graphite bg-white px-5 py-2.5 text-sm font-semibold text-graphite md:hidden"
           >
-            {showAllMobile ? "Mostrar menos projetos" : `Ver mais ${filtered.length - 3} projetos`}
+            {showAllMobile ? t.projectsHeader.less : t.projectsHeader.more(filtered.length - 3)}
           </button>
         )}
       </div>
@@ -167,7 +178,7 @@ export function Projects() {
         open={Boolean(galleryProject)}
         onOpenChange={(open) => {
           if (!open) {
-            setGalleryProject(null);
+            setGalleryProjectId(null);
             setActiveImage(0);
           }
         }}
@@ -180,7 +191,7 @@ export function Projects() {
                   {galleryProject.name}
                 </DialogTitle>
                 <DialogDescription className="mt-1 text-white/60">
-                  Imagens do sistema — {activeImage + 1} de {galleryProject.images.length}
+                  {t.projectsHeader.gallery} — {activeImage + 1} / {galleryProject.images.length}
                 </DialogDescription>
               </div>
 
@@ -193,7 +204,7 @@ export function Projects() {
                 {galleryProject.images.length > 1 ? (
                   <>
                     <GalleryButton
-                      label="Foto anterior"
+                      label={t.projectsHeader.previous}
                       side="left"
                       onClick={() =>
                         setActiveImage((current) =>
@@ -203,7 +214,7 @@ export function Projects() {
                       icon={ChevronLeft}
                     />
                     <GalleryButton
-                      label="Próxima foto"
+                      label={t.projectsHeader.next}
                       side="right"
                       onClick={() =>
                         setActiveImage((current) =>
@@ -255,11 +266,13 @@ function ProjectLink({
   href,
   icon: Icon,
   label,
+  soon,
   primary = false,
 }: {
   href?: string;
   icon: typeof ExternalLink;
   label: string;
+  soon: string;
   primary?: boolean;
 }) {
   const base =
@@ -272,7 +285,7 @@ function ProjectLink({
     return (
       <span
         aria-disabled="true"
-        title="Em breve"
+        title={soon}
         className={`${base} border border-dashed border-border text-ash/70 cursor-not-allowed`}
       >
         <Icon className="h-4 w-4" />

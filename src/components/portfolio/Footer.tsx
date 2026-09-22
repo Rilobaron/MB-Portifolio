@@ -1,8 +1,10 @@
 import { Github, Linkedin, Instagram, Mail } from "lucide-react";
 import { Logo } from "./Logo";
 import { site, nav } from "@/data/site";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export function Footer() {
+  const { content: t, whatsappHref } = useI18n();
   return (
     <footer className="bg-graphite text-white">
       <div className="container-p py-14 grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
@@ -12,7 +14,7 @@ export function Footer() {
             <span className="font-display font-extrabold text-lg">Murilo Baron Pereira</span>
           </div>
           <p className="mt-4 text-sm text-white/70 leading-relaxed max-w-sm">
-            Desenvolvido com tecnologia, dedicação e aprendizado contínuo.
+            {t.footer.description}
           </p>
           <div className="mt-6 flex gap-3">
             <SocialLink href={site.social.github} label="GitHub">
@@ -31,15 +33,17 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="text-xs uppercase tracking-widest text-gold font-semibold">Navegar</h4>
+          <h4 className="text-xs uppercase tracking-widest text-gold font-semibold">
+            {t.footer.navigate}
+          </h4>
           <ul className="mt-4 space-y-2">
-            {nav.map((n) => (
+            {nav.map((n, index) => (
               <li key={n.href}>
                 <a
                   href={n.href}
                   className="text-sm text-white/80 hover:text-gold transition-colors"
                 >
-                  {n.label}
+                  {t.nav[index]}
                 </a>
               </li>
             ))}
@@ -47,7 +51,9 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="text-xs uppercase tracking-widest text-gold font-semibold">Contato</h4>
+          <h4 className="text-xs uppercase tracking-widest text-gold font-semibold">
+            {t.footer.contact}
+          </h4>
           <ul className="mt-4 space-y-2 text-sm text-white/80">
             <li>
               <a className="break-all transition hover:text-gold" href={`mailto:${site.email}`}>
@@ -57,7 +63,7 @@ export function Footer() {
             <li>
               <a
                 className="hover:text-gold transition"
-                href={site.whatsapp.href}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -71,7 +77,7 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-p py-6 text-center text-xs text-white/60">
-          © 2026 Murilo Baron Pereira. Todos os direitos reservados.
+          © 2026 Murilo Baron Pereira. {t.footer.rights}
         </div>
       </div>
     </footer>

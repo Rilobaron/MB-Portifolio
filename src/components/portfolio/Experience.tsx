@@ -1,19 +1,20 @@
 import { BriefcaseBusiness, MapPin, CheckCircle2, CalendarDays } from "lucide-react";
-import { experiences } from "@/data/experience";
 import { SectionHeader } from "./SectionHeader";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export function Experience() {
+  const { content: t } = useI18n();
   return (
     <section id="experiencia" className="bg-secondary/60 py-16 md:py-28">
       <div className="container-p">
         <SectionHeader
-          eyebrow="Experiência"
-          title="Tecnologia aplicada a problemas reais"
-          description="Minha trajetória une suporte técnico, análise de sistemas, integrações, operações e desenvolvimento de soluções internas."
+          eyebrow={t.experienceHeader.eyebrow}
+          title={t.experienceHeader.title}
+          description={t.experienceHeader.description}
         />
 
         <div className="mt-8 grid items-start gap-5 md:mt-10 lg:grid-cols-2 lg:gap-6">
-          {experiences.map((experience) => (
+          {t.experiences.map((experience) => (
             <article
               key={experience.company}
               className="rounded-2xl border border-border bg-white p-5 transition hover:border-gold/60 hover:shadow-md sm:rounded-3xl sm:p-6 md:p-8"

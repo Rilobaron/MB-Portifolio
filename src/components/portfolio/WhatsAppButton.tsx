@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { site } from "@/data/site";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export function WhatsAppButton() {
+  const { content: t, whatsappHref } = useI18n();
   const [contactVisible, setContactVisible] = useState(false);
 
   useEffect(() => {
@@ -18,10 +19,10 @@ export function WhatsAppButton() {
 
   return (
     <a
-      href={site.whatsapp.href}
+      href={whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Conversar no WhatsApp"
+      aria-label={t.footer.whatsappLabel}
       className={`fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_15px_30px_-10px_rgba(37,211,102,0.6)] transition-all hover:scale-105 active:scale-95 sm:inline-flex ${
         contactVisible ? "pointer-events-none translate-y-20 opacity-0" : "opacity-100"
       }`}

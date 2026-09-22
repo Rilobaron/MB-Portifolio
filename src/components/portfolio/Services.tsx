@@ -8,9 +8,9 @@ import {
   Wrench,
   Workflow,
 } from "lucide-react";
-import { services, type Service } from "@/data/services";
-import { site } from "@/data/site";
+import type { Service } from "@/data/services";
 import { SectionHeader } from "./SectionHeader";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const icons: Record<Service["icon"], typeof Code2> = {
   code: Code2,
@@ -22,18 +22,19 @@ const icons: Record<Service["icon"], typeof Code2> = {
 };
 
 export function Services() {
+  const { content: t, whatsappHref } = useI18n();
   return (
     <section id="servicos" className="bg-secondary/60 py-16 md:py-28">
       <div className="container-p">
         <SectionHeader
-          eyebrow="Serviços"
-          title="Soluções digitais para tirar ideias do papel"
-          description="Transformo necessidades de negócio em soluções digitais, trabalhando desde desenvolvimento web até sistemas, integrações, automações e suporte técnico."
+          eyebrow={t.servicesHeader.eyebrow}
+          title={t.servicesHeader.title}
+          description={t.servicesHeader.description}
           align="center"
         />
 
         <div className="mt-9 grid items-stretch gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
-          {services.map((service) => {
+          {t.services.map((service) => {
             const Icon = icons[service.icon];
             return (
               <article
@@ -67,25 +68,25 @@ export function Services() {
           />
           <div className="relative mx-auto max-w-2xl">
             <h3 className="font-display text-2xl font-extrabold sm:text-3xl">
-              Tem um projeto em mente?
+              {t.servicesHeader.ctaTitle}
             </h3>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
-              Vamos conversar sobre sua ideia e encontrar a melhor forma de colocá-la em prática.
+              {t.servicesHeader.ctaDescription}
             </p>
             <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap sm:justify-center">
               <a
-                href={site.whatsapp.href}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-black transition hover:brightness-105"
               >
-                Falar comigo <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                {t.servicesHeader.talk} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
                 href="#projetos"
                 className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10"
               >
-                Ver projetos
+                {t.servicesHeader.viewProjects}
               </a>
             </div>
           </div>
