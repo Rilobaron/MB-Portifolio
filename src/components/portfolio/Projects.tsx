@@ -1,13 +1,5 @@
 import { useMemo, useState } from "react";
-import {
-  ExternalLink,
-  Github,
-  Code2,
-  LockKeyhole,
-  Images,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { ExternalLink, Github, LockKeyhole, Images, ChevronLeft, ChevronRight } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { SectionHeader } from "./SectionHeader";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -15,7 +7,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 export function Projects() {
   const { content: t } = useI18n();
   const [filter, setFilter] = useState("Todos");
-  const [showAllMobile, setShowAllMobile] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const [galleryProjectId, setGalleryProjectId] = useState<string | null>(null);
   const [activeImage, setActiveImage] = useState(0);
 
@@ -37,10 +29,11 @@ export function Projects() {
           description={t.projectsHeader.description}
         />
 
-        <div className="-mx-4 mt-7 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
+        <div className="mt-7 flex flex-wrap gap-2">
           {t.projectFilters.map((f, index) => (
             <button
               key={f}
+              aria-pressed={filter === f}
               onClick={() => setFilter(f)}
               className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm transition ${
                 filter === f
@@ -58,53 +51,12 @@ export function Projects() {
             <article
               key={p.id}
               className={`group flex-col rounded-3xl border border-border bg-white overflow-hidden transition hover:-translate-y-1 hover:shadow-[0_25px_50px_-30px_rgba(0,0,0,0.25)] hover:border-gold/60 ${
-                index < 3 || showAllMobile ? "flex" : "hidden md:flex"
+                index < 2 || showAll ? "flex" : "hidden"
               }`}
             >
-              <div className="relative h-32 overflow-hidden bg-graphite sm:h-40">
-                <div
-                  className="absolute inset-0 opacity-20"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
-                    backgroundSize: "24px 24px",
-                  }}
-                />
-                <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
-                  <div className="max-w-[calc(100%-2rem)] rounded-2xl border border-white/15 bg-white/5 px-4 py-2.5 text-center font-display text-base font-bold text-white backdrop-blur sm:px-5 sm:py-3 sm:text-lg">
-                    <span className="text-gold mr-2">/</span>
-                    {p.name}
-                  </div>
-                  {p.visualNote && (
-                    <p className="mt-3 max-w-xs text-xs leading-relaxed text-white/65">
-                      {p.visualNote}
-                    </p>
-                  )}
-                </div>
-                {p.confidential ? (
-                  <LockKeyhole className="absolute bottom-3 right-3 h-5 w-5 text-gold/70" />
-                ) : (
-                  <Code2 className="absolute bottom-3 right-3 h-5 w-5 text-gold/70" />
-                )}
-              </div>
-
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <h3 className="font-display text-xl font-bold text-graphite">{p.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ash">{p.description}</p>
-
-                <div className="mt-4">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-gold">
-                    {t.projectsHeader.features}
-                  </p>
-                  <ul className="mt-2 grid grid-cols-1 gap-x-4 gap-y-1.5 text-sm text-graphite/85 sm:grid-cols-2">
-                    {p.features.slice(0, 6).map((f) => (
-                      <li key={f} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold" />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
 
                 {p.tech.length > 0 && (
                   <div className="mt-4 flex flex-wrap gap-1.5">
@@ -163,13 +115,13 @@ export function Projects() {
           ))}
         </div>
 
-        {filtered.length > 3 && (
+        {filtered.length > 2 && (
           <button
             type="button"
-            onClick={() => setShowAllMobile((current) => !current)}
-            className="mt-6 flex min-h-11 w-full items-center justify-center rounded-full border border-graphite bg-white px-5 py-2.5 text-sm font-semibold text-graphite md:hidden"
+            onClick={() => setShowAll((current) => !current)}
+            className="mt-6 flex min-h-11 w-full items-center justify-center rounded-full border border-graphite bg-white px-5 py-2.5 text-sm font-semibold text-graphite"
           >
-            {showAllMobile ? t.projectsHeader.less : t.projectsHeader.more(filtered.length - 3)}
+            {showAll ? t.projectsHeader.less : t.projectsHeader.more(filtered.length - 2)}
           </button>
         )}
       </div>

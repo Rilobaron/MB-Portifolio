@@ -213,3 +213,18 @@
 @utility animate-float {
   animation: float-slow 6s ease-in-out infinite;
 }
+
+:focus-visible {
+  outline: 3px solid #1665bc;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+summary,
+button {
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

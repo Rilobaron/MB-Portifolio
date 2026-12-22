@@ -10,22 +10,12 @@ export type Language = "pt-BR" | "en";
 const copy = <T>(items: T[]) => items.map((item) => ({ ...item }));
 
 const base = {
-  nav: [
-    "Início",
-    "Sobre mim",
-    "Serviços",
-    "Experiência",
-    "Tecnologias",
-    "Projetos",
-    "Formação",
-    "Contato",
-  ],
+  nav: ["Serviços", "Como funciona", "Experiência", "Projetos", "FAQ"],
   hero: {
     role: "Programador Full Stack",
     available: "Disponível para novos projetos",
     specialty: "Desenvolvimento web, integrações e automação",
-    intro:
-      "Busco oportunidades como Desenvolvedor Júnior, aplicando minha experiência com desenvolvimento web, integrações, APIs e automação na criação de soluções que resolvam problemas reais.",
+    intro: "Implantação de CRM e SAC",
     projects: "Conhecer meus projetos",
     contact: "Entrar em contato",
     resume: "Baixar currículo",
@@ -146,7 +136,7 @@ const base = {
     },
   },
   footer: {
-    description: "Desenvolvido com tecnologia, dedicação e aprendizado contínuo.",
+    description: "Implantação de CRM e SAC, suporte bilíngue e desenvolvimento Full Stack.",
     navigate: "Navegar",
     contact: "Contato",
     rights: "Todos os direitos reservados.",
@@ -161,23 +151,13 @@ const base = {
 
 const english = {
   ...base,
-  nav: [
-    "Home",
-    "About",
-    "Services",
-    "Experience",
-    "Technologies",
-    "Projects",
-    "Education",
-    "Contact",
-  ],
+  nav: ["Services", "Process", "Experience", "Projects", "FAQ"],
   hero: {
     ...base.hero,
     role: "Full Stack Developer",
     available: "Available for new projects",
     specialty: "Web development, integrations and automation",
-    intro:
-      "I am looking for Junior Developer opportunities where I can apply my experience in web development, integrations, APIs and automation to build solutions for real-world challenges.",
+    intro: "CRM implementation",
     projects: "Explore my projects",
     contact: "Get in touch",
     resume: "Download résumé",
@@ -295,7 +275,7 @@ const english = {
     },
   },
   footer: {
-    description: "Built with technology, dedication and continuous learning.",
+    description: "CRM implementation, bilingual support and Full Stack development.",
     navigate: "Navigate",
     contact: "Contact",
     rights: "All rights reserved.",
@@ -369,8 +349,8 @@ const englishProjects = {
     [
       "Professional introduction",
       "Projects and experience",
-      "Technologies and certifications",
-      "Contact form",
+      "Services and certificates",
+      "Direct contact",
       "Responsive layout",
       "Professional links",
     ],

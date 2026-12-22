@@ -1,21 +1,19 @@
+import { useI18n } from "@/i18n/I18nProvider";
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Hero } from "@/components/portfolio/Hero";
-import { About } from "@/components/portfolio/About";
-import { Services } from "@/components/portfolio/Services";
-import { Interests } from "@/components/portfolio/Interests";
+import { Services, FAQ } from "@/components/portfolio/Services";
 import { Experience } from "@/components/portfolio/Experience";
-import { Technologies } from "@/components/portfolio/Technologies";
 import { Projects } from "@/components/portfolio/Projects";
 import { Education } from "@/components/portfolio/Education";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
-import { WhatsAppButton } from "@/components/portfolio/WhatsAppButton";
-import { site } from "@/data/site";
+import { site, description } from "@/data/site";
 
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
+    links: [{ rel: "canonical", href: site.url }],
     scripts: [
       {
         type: "application/ld+json",
@@ -23,32 +21,9 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "Person",
           name: site.name,
-          jobTitle: site.role,
-          description:
-            "Desenvolvedor focado em backend, APIs REST, webhooks, integrações de sistemas e automação de processos.",
-          email: `mailto:${site.email}`,
-          telephone: site.whatsapp.number,
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Itu",
-            addressRegion: "SP",
-            addressCountry: "BR",
-          },
-          knowsAbout: [
-            "Desenvolvimento Web",
-            "Desenvolvimento de Sistemas",
-            "Frontend Development",
-            "Backend Development",
-            "APIs REST",
-            "Webhooks",
-            "Integrações de Sistemas",
-            "Automação de Processos",
-            "Suporte Técnico",
-            "DevOps",
-            "Node.js",
-            "TypeScript",
-            "PostgreSQL",
-          ],
+          description,
+          url: site.url,
+          sameAs: Object.values(site.social),
         }),
       },
     ],
@@ -56,22 +31,25 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const { language } = useI18n();
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       <main>
         <Hero />
-        <About />
         <Services />
         <Experience />
-        <Interests />
-        <Technologies />
         <Projects />
-        <Education />
+        <details className="container-p py-6">
+          <summary className="font-semibold">
+            {language === "en" ? "Education and certificates" : "Formação e certificados"}
+          </summary>
+          <Education />
+        </details>
+        <FAQ />
         <Contact />
       </main>
       <Footer />
-      <WhatsAppButton />
     </div>
   );
 }

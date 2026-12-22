@@ -26,7 +26,7 @@ export function Education() {
                     >
                       <div className="rounded-2xl border border-border bg-white p-5 shadow-[0_1px_0_rgba(0,0,0,0.02)] hover:border-gold/60 hover:shadow-md transition">
                         <div
-                          className={`flex items-center gap-2 text-xs text-gold font-semibold uppercase tracking-widest ${i % 2 === 0 ? "md:justify-end" : ""}`}
+                          className={`flex items-center gap-2 text-xs text-[#795810] font-semibold uppercase tracking-widest ${i % 2 === 0 ? "md:justify-end" : ""}`}
                         >
                           <GraduationCap className="h-4 w-4" />
                           {e.status}

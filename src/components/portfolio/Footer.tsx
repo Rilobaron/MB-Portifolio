@@ -1,6 +1,6 @@
 import { Github, Linkedin, Instagram, Mail } from "lucide-react";
 import { Logo } from "./Logo";
-import { site, nav } from "@/data/site";
+import { site, nav, hasWhatsApp } from "@/data/site";
 import { useI18n } from "@/i18n/I18nProvider";
 
 export function Footer() {
@@ -11,7 +11,7 @@ export function Footer() {
         <div>
           <div className="flex items-center gap-2.5">
             <Logo />
-            <span className="font-display font-extrabold text-lg">Murilo Baron Pereira</span>
+            <span className="font-display font-extrabold text-lg">{site.name}</span>
           </div>
           <p className="mt-4 text-sm text-white/70 leading-relaxed max-w-sm">
             {t.footer.description}
@@ -33,9 +33,9 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="text-xs uppercase tracking-widest text-gold font-semibold">
+          <h2 className="text-xs uppercase tracking-widest text-gold font-semibold">
             {t.footer.navigate}
-          </h4>
+          </h2>
           <ul className="mt-4 space-y-2">
             {nav.map((n, index) => (
               <li key={n.href}>
@@ -51,25 +51,20 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="text-xs uppercase tracking-widest text-gold font-semibold">
+          <h2 className="text-xs uppercase tracking-widest text-gold font-semibold">
             {t.footer.contact}
-          </h4>
+          </h2>
           <ul className="mt-4 space-y-2 text-sm text-white/80">
             <li>
               <a className="break-all transition hover:text-gold" href={`mailto:${site.email}`}>
                 {site.email}
               </a>
             </li>
-            <li>
-              <a
-                className="hover:text-gold transition"
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {site.whatsapp.number}
-              </a>
-            </li>
+            {hasWhatsApp && (
+              <li>
+                <a href={whatsappHref}>WhatsApp</a>
+              </li>
+            )}
             <li>{site.location}</li>
           </ul>
         </div>
@@ -77,7 +72,7 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-p py-6 text-center text-xs text-white/60">
-          © 2026 Murilo Baron Pereira. {t.footer.rights}
+          © 2026 {site.name}. {t.footer.rights}
         </div>
       </div>
     </footer>

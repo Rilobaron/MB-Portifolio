@@ -15,7 +15,7 @@ export function SectionHeader({
       {eyebrow && (
         <div className={`flex items-center gap-3 ${isCenter ? "justify-center" : ""}`}>
           <span className="gold-line" />
-          <span className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">
+          <span className="text-xs font-semibold tracking-[0.2em] text-[#795810] uppercase">
             {eyebrow}
           </span>
         </div>

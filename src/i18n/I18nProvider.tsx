@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { getContent, type Language, type PortfolioContent } from "./translations";
-import { site } from "@/data/site";
+import { diagnosisHref } from "@/data/site";
 
 const STORAGE_KEY = "murilo-portfolio-language";
 
@@ -32,9 +32,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       language,
       setLanguage: setLanguageState,
       content,
-      whatsappHref:
-        `https://wa.me/${site.whatsapp.numberDigits}?text=` +
-        encodeURIComponent(content.contact.whatsappIntro),
+      whatsappHref: diagnosisHref,
     };
   }, [language]);
 

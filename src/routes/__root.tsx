@@ -1,3 +1,4 @@
+import { site, title, description } from "@/data/site";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -100,28 +101,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      {
-        title: "Murilo Baron Pereira | Programador Full Stack",
-      },
-      {
-        name: "description",
-        content:
-          "Portfólio de Murilo Baron Pereira, desenvolvedor freelancer Full Stack especializado em desenvolvimento web, sistemas, integração de APIs, automação, suporte técnico e DevOps.",
-      },
-      { name: "author", content: "Murilo Baron Pereira" },
+      { title },
+      { name: "description", content: description },
+      { name: "author", content: site.name },
       { name: "theme-color", content: "#262933" },
-      {
-        property: "og:title",
-        content: "Murilo Baron Pereira | Programador Full Stack",
-      },
-      {
-        property: "og:description",
-        content:
-          "Desenvolvimento web, frontend, sistemas Full Stack, integração de APIs, automação, suporte técnico e DevOps.",
-      },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Murilo Baron Pereira" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: site.url },
+      { property: "og:site_name", content: site.name },
+      { name: "twitter:card", content: "summary" },
+      ...Object.entries({
+        title,
+        description,
+        image: new URL(site.photoUrl, site.url).href,
+        "image:alt": site.name,
+      }).flatMap(([key, content]) => [
+        { property: "og:" + key, content },
+        { name: "twitter:" + key, content },
+      ]),
     ],
     links: [
       {
